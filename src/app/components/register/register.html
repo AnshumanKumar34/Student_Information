@@ -1,0 +1,142 @@
+<div class="register-wrapper">
+  <div class="register-card animate__animated animate__fadeIn">
+
+    <!-- Left Panel -->
+    <div class="register-left" *ngIf="!userType">
+      <h2>Welcome!</h2>
+      <p>Please select your registration type to continue.</p>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="register-right">
+
+      <!-- User Type Selection -->
+      <div *ngIf="!userType" class="text-center">
+        <h3 class="mb-3">Create Account</h3>
+        <div class="d-grid gap-3 col-md-8 mx-auto mt-4">
+          <button class="btn btn-primary btn-lg" (click)="selectUserType('student')">
+            Register as Student
+          </button>
+          <button class="btn btn-secondary btn-lg" (click)="selectUserType('admin')">
+            Register as Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- Registration Form -->
+      <div *ngIf="userType">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h4>Register as {{ userType === 'student' ? 'Student' : 'Admin' }}</h4>
+          <button class="btn btn-outline-secondary btn-sm" (click)="goBack()">← Back</button>
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+          <!-- Success & Error Messages -->
+          <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+          <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+
+          <!-- Common Fields -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <input type="text" class="form-control" placeholder="Full Name *"
+                     formControlName="name"
+                     [class.is-invalid]="registerForm.get('name')?.invalid && registerForm.get('name')?.touched">
+              <div class="invalid-feedback">
+                <div *ngIf="registerForm.get('name')?.errors?.['required']">Name is required</div>
+                <div *ngIf="registerForm.get('name')?.errors?.['minlength']">Minimum 2 characters</div>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <input type="email" class="form-control" placeholder="Email *"
+                     formControlName="email"
+                     [class.is-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+              <div class="invalid-feedback">
+                <div *ngIf="registerForm.get('email')?.errors?.['required']">Email is required</div>
+                <div *ngIf="registerForm.get('email')?.errors?.['email']">Invalid email</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <input type="tel" class="form-control" placeholder="Phone Number *"
+                     formControlName="phone"
+                     [class.is-invalid]="registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched">
+              <div class="invalid-feedback">
+                <div *ngIf="registerForm.get('phone')?.errors?.['required']">Phone is required</div>
+                <div *ngIf="registerForm.get('phone')?.errors?.['pattern']">Enter valid 10-digit number</div>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <input type="password" class="form-control" placeholder="Password *"
+                     formControlName="password"
+                     [class.is-invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+              <div class="invalid-feedback">
+                <div *ngIf="registerForm.get('password')?.errors?.['required']">Password is required</div>
+                <div *ngIf="registerForm.get('password')?.errors?.['minlength']">Min 6 characters</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Student Specific Fields -->
+<div *ngIf="userType === 'student'" class="row">
+  <div class="col-md-4 mb-3">
+    <input type="number" class="form-control" placeholder="Roll Number *"
+           formControlName="rollNumber"
+           [class.is-invalid]="registerForm.get('rollNumber')?.invalid && registerForm.get('rollNumber')?.touched">
+    <div class="invalid-feedback">Roll number is required</div>
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <select class="form-select" formControlName="course"
+            [class.is-invalid]="registerForm.get('course')?.invalid && registerForm.get('course')?.touched">
+      <option value="" disabled selected hidden>Select Course *</option>
+      <option *ngFor="let course of courses" [value]="course">{{ course }}</option>
+    </select>
+    <div class="invalid-feedback">Course is required</div>
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <select class="form-select" formControlName="department"
+            [class.is-invalid]="registerForm.get('department')?.invalid && registerForm.get('department')?.touched">
+      <option value="" disabled selected hidden>Select Department *</option>
+      <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+    </select>
+    <div class="invalid-feedback">Department is required</div>
+  </div>
+
+  <!-- Student Secret Key -->
+        <div class="mb-3">
+          <input type="password" class="form-control" placeholder="Student Secret Key *"
+                 formControlName="studentKey"
+                 [class.is-invalid]="registerForm.get('studentKey')?.invalid && registerForm.get('studentKey')?.touched">
+          <div class="invalid-feedback">
+            <div *ngIf="registerForm.get('studentKey')?.errors?.['required']">Student key is required</div>
+          </div>
+        </div>
+      </div>
+
+
+          <!-- Admin Secret Key Field -->
+          <div *ngIf="userType === 'admin'" class="mb-3">
+            <input type="password" class="form-control" placeholder="Admin Secret Key *"
+                   formControlName="adminKey"
+                   [class.is-invalid]="registerForm.get('adminKey')?.invalid && registerForm.get('adminKey')?.touched">
+            <div class="invalid-feedback">
+              <div *ngIf="registerForm.get('adminKey')?.errors?.['required']">Admin key is required</div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn btn-success w-100" [disabled]="isLoading || !registerForm.valid">
+            <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+            {{ isLoading ? 'Registering...' : 'Register' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

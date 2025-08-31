@@ -1,0 +1,164 @@
+/* Full Page Background */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #43cea2, #185a9d);
+  font-family: 'Segoe UI', 'Roboto', sans-serif;
+  color: #333; /* ✅ Dark default text */
+}
+
+/* Wrapper */
+.register-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Card */
+.register-card {
+  display: flex;
+  background: #f8f9fa;  /* ✅ Light background instead of glass */
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  width: 100%;
+  max-width: 1000px;
+  min-height: 500px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Left Panel */
+.register-left {
+  flex: 1;
+  background: #e9ecef; /* ✅ light background */
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.register-left h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #185a9d; /* ✅ accent */
+}
+
+.register-left p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* Right Panel */
+.register-right {
+  flex: 1.3;
+  padding: 40px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #333;
+}
+
+.register-right h3, 
+.register-right h4 {
+  color: #185a9d; /* ✅ accent headings */
+  font-weight: 700;
+}
+
+/* Form Inputs */
+.register-right .form-control,
+.register-right .form-select {
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  background: #fff !important;   /* ✅ solid white background */
+  color: #000 !important;        /* ✅ black text */
+  transition: all 0.3s ease;
+}
+
+.register-right .form-control::placeholder {
+  color: #555 !important;        /* ✅ dark gray placeholder */
+}
+
+.register-right .form-control:focus,
+.register-right .form-select:focus {
+  border-color: #185a9d;         /* ✅ blue focus */
+  box-shadow: 0 0 6px rgba(24, 90, 157, 0.5);
+  outline: none;
+}
+
+/* Dropdown Fix */
+.register-right .form-select option {
+  background: #fff !important;
+  color: #000 !important;
+}
+.register-right .form-select option[value=""] {
+  color: #888 !important; /* placeholder */
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary, .btn-success {
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 12px;
+  transition: all 0.3s ease;
+  color: #fff;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #43cea2, #185a9d);
+  border: none;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #185a9d, #43cea2);
+}
+
+.btn-secondary {
+  background: rgba(108, 117, 125, 0.9);
+  border: none;
+}
+
+.btn-secondary:hover {
+  background: rgba(90, 98, 104, 1);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #28a745, #218838);
+  border: none;
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, #218838, #28a745);
+}
+
+/* Alerts */
+.alert {
+  font-size: 0.9rem;
+  border-radius: 8px;
+  padding: 10px 15px;
+  background: rgba(255, 77, 77, 0.1);
+  border: none;
+  color: #b00020;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .register-card {
+    flex-direction: column;
+  }
+  .register-left {
+    display: none;
+  }
+  .register-right {
+    flex: 1;
+    padding: 30px 20px;
+  }
+}

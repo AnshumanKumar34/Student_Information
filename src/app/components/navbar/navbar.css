@@ -1,0 +1,98 @@
+/* ===== Navbar Styling ===== */
+.custom-navbar {
+  background: linear-gradient(90deg, #1a2a6c, #1e3c72, #2a5298); /* Deep blue gradient to blend with hero */
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+  transition: background 0.3s ease, padding 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+  z-index: 1000;
+}
+
+/* Brand */
+.navbar-brand .brand-text {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+.navbar-brand .brand-emoji {
+  font-size: 1.3rem;
+}
+
+/* Navbar links */
+.navbar-nav .nav-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #f0f0f0;
+  margin-left: 12px;
+  transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #ffcc00;
+  transform: translateY(-1px);
+}
+
+/* Active link */
+.navbar-nav .nav-link.active {
+  color: #ffcc00;
+  font-weight: 600;
+}
+
+/* Pills (Login, Register, Logout buttons) */
+.pill {
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.pill-outline {
+  border: 1px solid #ffcc00;
+  color: #ffcc00 !important;
+  background: transparent;
+}
+
+.pill-outline:hover {
+  background: #ffcc00;
+  color: #1e1e2f !important;
+}
+
+.pill-primary {
+  background: #ffcc00;
+  color: #1e1e2f !important;
+  font-weight: 600;
+}
+
+.pill-primary:hover {
+  background: #ffd633;
+}
+
+.pill-danger {
+  background: #ff4d4d;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+.pill-danger:hover {
+  background: #ff1a1a;
+}
+
+/* Accent line */
+.navbar-accent {
+  height: 3px;
+  background: linear-gradient(90deg, #ffcc00, #ff6666, #66ccff);
+  border-radius: 2px;
+}
+
+/* Mobile toggle */
+/* Mobile toggle */
+.navbar-toggler {
+  border: none;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+

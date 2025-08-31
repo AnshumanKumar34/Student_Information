@@ -1,0 +1,83 @@
+/* ============================= */
+/*   Edit Student Modal Fix CSS  */
+/* ============================= */
+
+/* Override Bootstrap modal background */
+.modal-content {
+  background: rgba(255, 255, 255, 0.08) !important; /* transparent glass */
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff; /* text always visible */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Modal header */
+.modal-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* Modal title */
+.modal-title {
+  color: #fff !important;
+  font-weight: 600;
+}
+
+/* Labels */
+.modal-body .form-label {
+  color: #fff !important;
+  font-weight: 500;
+}
+
+/* Inputs + Selects */
+.modal-body .form-control,
+.modal-body .form-select {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff !important;
+  border-radius: 8px;
+}
+
+/* Placeholder color */
+.modal-body .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+}
+
+/* Dropdown options text always visible */
+.modal-body .form-select option {
+  background: #1f1c2c;
+  color: #fff !important;
+}
+
+/* Validation error */
+.modal-body .invalid-feedback {
+  color: #ffbaba !important;
+  font-size: 13px;
+}
+
+/* Footer buttons */
+.modal-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.modal-footer .btn-primary {
+  background: linear-gradient(45deg, #6a11cb, #2575fc);
+  border: none;
+  color: #fff;
+}
+
+.modal-footer .btn-primary:hover {
+  background: linear-gradient(45deg, #2575fc, #6a11cb);
+  transform: translateY(-2px);
+}
+
+.modal-footer .btn-secondary {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.modal-footer .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.35);
+}

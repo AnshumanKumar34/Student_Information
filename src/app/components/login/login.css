@@ -1,0 +1,145 @@
+/* Full Page Background */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #1b4332, #2d6a4f);
+  font-family: 'Segoe UI', 'Roboto', sans-serif;
+  color: #333; /* ✅ make default text dark for readability */
+}
+
+/* Wrapper */
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Login Box */
+.login-box {
+  display: flex;
+  flex-direction: row;
+  background: #f8f9fa; /* ✅ light background instead of glass */
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  width: 100%;
+  max-width: 950px;
+  min-height: 500px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Left Side (Image) */
+.login-image {
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  padding: 30px;
+  background: #e9ecef;
+}
+
+.login-image img {
+  max-width: 250px;
+  height: auto;
+}
+
+/* Right Side (Form) */
+.login-form {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 50px 40px;
+  color: #333; /* ✅ dark text */
+}
+
+.login-form h3 {
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  color: #2d6a4f; /* ✅ green title */
+}
+
+/* Form Controls */
+.form-control, 
+.form-select {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  background: #fff !important;   /* ✅ white background */
+  color: #000 !important;        /* ✅ black text */
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.form-control::placeholder {
+  color: #555 !important;        /* ✅ dark gray placeholder */
+}
+
+.form-control:focus, 
+.form-select:focus {
+  border-color: #2d6a4f;         /* ✅ green border */
+  box-shadow: 0 0 6px rgba(45, 106, 79, 0.5);
+  outline: none;
+}
+
+/* Dropdown Options */
+.form-select option {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+/* Buttons */
+.btn-login {
+  background: linear-gradient(135deg, #2d6a4f, #40916c);
+  border: none;
+  padding: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  color: #fff;
+}
+
+.btn-login:hover {
+  background: linear-gradient(135deg, #40916c, #2d6a4f);
+  transform: translateY(-2px);
+}
+
+/* Error Alert */
+.alert {
+  font-size: 0.9rem;
+  border-radius: 8px;
+  padding: 10px 15px;
+  background: rgba(255, 77, 77, 0.2);
+  border: none;
+  color: #b00020;
+}
+
+/* Register Link */
+.login-form a {
+  color: #2d6a4f;
+  text-decoration: none;
+}
+
+.login-form a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .login-box {
+    flex-direction: column;
+    max-width: 500px;
+  }
+  .login-image {
+    display: none;
+  }
+  .login-form {
+    flex: 1;
+    padding: 30px 20px;
+  }
+}

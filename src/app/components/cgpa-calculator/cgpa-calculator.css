@@ -1,0 +1,24 @@
+.cgpa-calculator {
+  max-width: 800px;
+  margin: auto;
+  padding-bottom: 50px; /* extra space below */
+}
+
+.cgpa-calculator .card:last-child {
+  margin-bottom: 50px; /* ensures gap below CGPA card */
+}
+
+
+.card {
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.table th, .table td {
+  vertical-align: middle;
+  text-align: center;
+}
+
+button {
+  border-radius: 6px;
+}
